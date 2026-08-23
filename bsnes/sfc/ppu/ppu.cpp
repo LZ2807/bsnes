@@ -1,5 +1,4 @@
 #include <sfc/sfc.hpp>
-
 namespace SuperFamicom {
 
 PPU ppu;
@@ -38,9 +37,8 @@ bg4(Background::ID::BG4) {
 
 PPU::~PPU() {
 }
-
 auto PPU::synchronizeCPU() -> void {
-  if(clock >= 0) scheduler.resume(cpu.thread);
+  if(clock >= Experiment::synchronizationSlack) scheduler.resume(cpu.thread);
 }
 
 auto PPU::step() -> void {

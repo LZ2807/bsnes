@@ -123,6 +123,7 @@ struct Program : Lock, Emulator::Platform {
   auto showFrameRate(string text) -> void;
   auto updateStatus() -> void;
   auto captureScreenshot() -> bool;
+  auto captureExperimentalFrame(const string& filename) -> bool;
   auto inactive() -> bool;
   auto focused() -> bool;
 

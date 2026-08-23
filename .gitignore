@@ -1,1 +1,3 @@
 hiro/qt/qt.moc
+bsnes/captures/*
+*.csv

@@ -13,6 +13,7 @@ extern "C" {
 #include <emulator/emulator.hpp>
 #include <emulator/random.hpp>
 #include <emulator/cheat.hpp>
+#include "experiment.hpp"
 
 #include <processor/arm7tdmi/arm7tdmi.hpp>
 #include <processor/gsu/gsu.hpp>

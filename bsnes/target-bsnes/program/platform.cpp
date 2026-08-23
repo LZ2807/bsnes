@@ -5,6 +5,7 @@
 #include <heuristics/game-boy.cpp>
 #include <heuristics/bs-memory.cpp>
 #include <heuristics/sufami-turbo.cpp>
+#include <sfc/experiment.hpp>
 
 //ROM data is held in memory to support compressed archives, soft-patching, and game hacks
 auto Program::open(uint id, string name, vfs::file::mode mode, bool required) -> shared_pointer<vfs::file> {
@@ -245,6 +246,23 @@ auto Program::videoFrame(const uint16* data, uint pitch, uint width, uint height
     previous = current;
     showFrameRate({frameCounter * (1 + emulator->frameSkip()), " FPS"});
     frameCounter = 0;
+  }
+
+  Experiment::frameCounter++;
+  if(
+    Experiment::captureEnabled &&
+    Experiment::frameCounter >= Experiment::captureStart &&
+    Experiment::frameCounter <= Experiment::captureEnd
+  ) {
+    string filename = {
+      "captures/slack_",
+      Experiment::synchronizationSlack,
+      "/frame_",
+      Experiment::frameCounter,
+      ".bmp"
+    };
+
+    captureExperimentalFrame(filename);
   }
 }
 

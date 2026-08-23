@@ -1,3 +1,5 @@
+#include <sfc/experiment.hpp>
+
 const uint Program::State::Signature = 0x5a22'0000;
 
 auto Program::availableStates(string type) -> vector<State> {
@@ -66,6 +68,7 @@ auto Program::loadState(string filename) -> bool {
     serializer s{serializerRLE.data(), (uint)serializerRLE.size()};
     if(!emulator->unserialize(s)) return showMessage({"[", prefix, "] is in incompatible format"}), false;
     rewindReset();  //do not allow rewinding past a state load event
+    Experiment::frameCounter = 0;
     return showMessage({"Loaded [", prefix, "]"}), true;
   } else {
     return showMessage({"[", prefix, "] not found"}), false;

@@ -1,5 +1,4 @@
 #include <sfc/sfc.hpp>
-
 namespace SuperFamicom {
 
 CPU cpu;
@@ -10,12 +9,17 @@ CPU cpu;
 #include "irq.cpp"
 #include "serialization.cpp"
 
+
 auto CPU::synchronizeSMP() -> void {
   if(smp.clock < 0) scheduler.resume(smp.thread);
 }
 
 auto CPU::synchronizePPU() -> void {
-  if(ppu.clock < 0) scheduler.resume(ppu.thread);
+  Experiment::cpuToPpuChecks++;
+  if(ppu.clock < -Experiment::synchronizationSlack) {
+    Experiment::cpuToPpuSyncs++;
+    scheduler.resume(ppu.thread);
+  }
 }
 
 auto CPU::synchronizeCoprocessors() -> void {
