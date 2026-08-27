@@ -135,46 +135,6 @@ auto CPU::scanline() -> void {
     if(auto device = controllerPort2.device) device->latch();  //light guns
     synchronizePPU();
     if(system.fastPPU()) PPUfast::Line::flush();
-    Experiment::measurementFrames++;
-    if(Experiment::measurementFrames >= Experiment::sampleFrames) {
-      double refreshRate = Region::NTSC() ? 60.0988 : 50.0;
-      double emulatedSeconds =
-        static_cast<double>(Experiment::measurementFrames) / refreshRate;
-    
-      double checksPerSecond =
-        static_cast<double>(Experiment::cpuToPpuChecks) / emulatedSeconds;
-    
-      double syncsPerSecond =
-        static_cast<double>(Experiment::cpuToPpuSyncs) / emulatedSeconds;
-    
-      double syncRatio = Experiment::cpuToPpuChecks
-        ? static_cast<double>(Experiment::cpuToPpuSyncs)
-            / Experiment::cpuToPpuChecks
-        : 0.0;
-    
-      FILE* file = fopen("sync.csv", "a");
-    
-      if(file) {
-        fprintf(
-          file,
-          "%lld,%llu,%llu,%llu,%.3f,%.3f,%.6f\n",
-          static_cast<long long>(Experiment::synchronizationSlack),
-          static_cast<unsigned long long>(Experiment::measurementFrames),
-          static_cast<unsigned long long>(Experiment::cpuToPpuChecks),
-          static_cast<unsigned long long>(Experiment::cpuToPpuSyncs),
-          checksPerSecond,
-          syncsPerSecond,
-          syncRatio
-        );
-    
-        fclose(file);
-      }
-    
-      Experiment::measurementFrames = 0;
-      Experiment::cpuToPpuChecks = 0;
-      Experiment::cpuToPpuSyncs = 0;
-    }
-  
     scheduler.leave(Scheduler::Event::Frame);
   }
 }

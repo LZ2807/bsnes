@@ -1,3 +1,6 @@
+## Bachelor thesis experiment
+The version of bsnes used for the bachelors thesis experiment is documented in [THESIS.md](THESIS.md)
+
 bsnes
 =====
 
