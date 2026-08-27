@@ -255,7 +255,7 @@ auto Program::videoFrame(const uint16* data, uint pitch, uint width, uint height
     Experiment::frameCounter <= Experiment::captureEnd
   ) {
     string filename = {
-      "captures/slack_",
+      "../captures/slack_",
       Experiment::synchronizationSlack,
       "/frame_",
       Experiment::frameCounter,

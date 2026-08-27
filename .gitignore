@@ -1,3 +1,4 @@
 hiro/qt/qt.moc
-bsnes/captures/*
+*.bmp
 *.csv
+.venv
